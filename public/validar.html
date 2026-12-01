@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Validar certificado · CM CETROPROHC</title>
+    <link rel="icon" href="logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.3.0/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #0b2a6b, #1d4ed8);
+            padding: 1rem
+        }
+
+        .box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 460px
+        }
+
+        .box img {
+            width: 80px;
+            display: block;
+            margin: 0 auto 1rem
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 1rem
+        }
+
+        .box .btn {
+            width: 100%
+        }
+
+        .r {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: .92rem
+        }
+
+        .ok {
+            background: #dcfce7
+        }
+
+        .no {
+            background: #fee2e2
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box"><img src="logo.jpg" alt="CM CETROPROHC">
+        <h2>Validar certificado</h2><label>Número do certificado</label><input id="n"
+            placeholder="CM-2026-00001-ABC123"><button class="btn" id="b"><i class="ri-shield-check-line"></i>
+            Verificar</button>
+        <div id="r"></div><a href="/"
+            style="display:block;text-align:center;margin-top:1rem;font-size:.85rem;color:var(--az2)">Voltar ao
+            início</a>
+    </div>
+    <script>const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        async function v() {
+            const n = $('n').value.trim(); if (!n) return; try {
+                const r = await fetch('/api/validar/' + encodeURIComponent(n)), d = await r.json();
+                $('r').innerHTML = !r.ok ? `<div class="r no"><i class="ri-close-circle-line"></i> ${esc(d.erro)}</div>` : `<div class="r ${d.estado == 'valido' ? 'ok' : 'no'}"><p><b>${d.estado == 'valido' ? '<i class="ri-checkbox-circle-line"></i> Certificado válido' : '<i class="ri-close-circle-line"></i> Certificado revogado'}</b></p><p>Nome: ${esc(d.nome)}</p><p>Curso: ${esc(d.curso)}</p><p>Carga horária: ${esc(d.carga_horaria)}h</p><p>Data: ${esc(d.data)}</p></div>`
+            } catch (e) { console.error(e); $('r').innerHTML = '<div class="r no">Erro ao verificar</div>' }
+        }
+        $('b').onclick = v; const q = new URLSearchParams(location.search).get('n'); if (q) { $('n').value = q; v() }</script>
+</body>
+
+</html>

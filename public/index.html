@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CM CETROPROHC</title>
+    <meta
+      name="description"
+      content="CM CETROPROHC · Centro de formação profissional"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CM CETROPROHC" />
+    <meta property="og:image" content="logo.jpg" />
+    <link rel="icon" href="logo.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/remixicon/remixicon.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+    />
+    <style>
+      :root {
+        --az: #0b2a6b;
+        --az2: #1d4ed8;
+        --az3: #dbe4fb;
+        --ouro: #f5b800;
+        --bg: #f4f6fb;
+        --tx: #101828;
+        --mu: #667085;
+        --bd: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", system-ui, sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+      }
+      body {
+        color: var(--tx);
+        background: var(--bg);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .w {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 1.5rem;
+      }
+      .sec {
+        padding: 4.5rem 0;
+      }
+      .ctr {
+        text-align: center;
+      }
+
+      .t2 {
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 700;
+        line-height: 1.25;
+        color: #344054;
+        margin-bottom: 1rem;
+      }
+      .t2 b {
+        color: var(--az2);
+      }
+      .t3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .tx {
+        color: var(--mu);
+        font-size: 1rem;
+      }
+      .sm {
+        font-size: 0.875rem;
+      }
+      .dk .t2 {
+        color: #fff;
+      }
+      .dk .t2 b {
+        color: var(--ouro);
+      }
+      .dk .tx {
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .b {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 12px;
+        padding: 0.75rem 1.4rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          filter 0.2s,
+          background 0.2s,
+          color 0.2s;
+        line-height: 1.2;
+      }
+      .b:hover {
+        transform: translateY(-2px);
+      }
+      .b.pri {
+        background: var(--ouro);
+        color: #101828;
+      }
+      .b.pri:hover {
+        filter: brightness(1.07);
+      }
+      .b.az {
+        background: var(--az2);
+        color: #fff;
+      }
+      .b.out {
+        border-color: #fff;
+        color: #fff;
+        background: transparent;
+      }
+      .b.out:hover {
+        background: #fff;
+        color: var(--az);
+      }
+      .b.out2 {
+        border-color: var(--az2);
+        color: var(--az2);
+        background: #fff;
+      }
+      .b.out2:hover {
+        background: var(--az2);
+        color: #fff;
+      }
+      .b.wh {
+        background: #fff;
+        color: var(--az);
+      }
+      .b.sm2 {
+        padding: 0.5rem 1.1rem;
+        font-size: 0.875rem;
+      }
+
+      /* faixa de aviso */
+      .av {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 0.6rem 2.8rem 0.6rem 1rem;
+        text-align: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        position: relative;
+        flex-wrap: wrap;
+      }
+      .av a {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+      .av button {
+        position: absolute;
+        right: 0.6rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: 0;
+        color: inherit;
+        font-size: 1.25rem;
+        cursor: pointer;
+        opacity: 0.8;
+        line-height: 1;
+      }
+
+      /* cabeçalho */
+      .hd {
+        background: var(--az);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.2);
+      }
+      .hd .w {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        height: 68px;
+        position: relative;
+      }
+      .br {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        min-width: 0;
+      }
+      .br img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #fff;
+        flex: none;
+      }
+      .br span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .nv {
+        display: flex;
+        gap: 1.6rem;
+      }
+      .nv a {
+        font-size: 0.95rem;
+        font-weight: 500;
+        opacity: 0.9;
+        padding: 0.3rem 0;
+        border-bottom: 2px solid transparent;
+        transition: 0.2s;
+      }
+      .nv a:hover {
+        opacity: 1;
+        border-color: var(--ouro);
+      }
+      .ac {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .hb {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 1.7rem;
+        cursor: pointer;
+        line-height: 1;
+      }
+
+      /* destaque principal */
+      .hero {
+        position: relative;
+        color: #fff;
+        padding: 6.5rem 0 10rem;
+        background:
+          linear-gradient(
+            100deg,
+            rgba(6, 20, 70, 0.94),
+            rgba(11, 42, 107, 0.6) 55%,
+            rgba(6, 20, 70, 0.18)
+          ),
+          var(--hi, none) center/cover,
+          #0b2a6b;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4.6vw, 3.2rem);
+        line-height: 1.15;
+        font-weight: 700;
+        max-width: 700px;
+        margin-bottom: 1.2rem;
+      }
+      .hero p {
+        max-width: 560px;
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+      }
+      .bts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      /* números */
+      .nums {
+        margin-top: -5.5rem;
+        position: relative;
+        z-index: 2;
+      }
+      .ng {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1rem;
+      }
+      .nc {
+        background: #fff;
+        border-radius: 20px;
+        padding: 1.2rem 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        box-shadow: 0 10px 30px rgba(11, 42, 107, 0.12);
+        border: 1px solid var(--bd);
+      }
+      .ni {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: var(--az3);
+        color: var(--az);
+        font-size: 1.5rem;
+      }
+      .nc b {
+        display: block;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--az);
+        line-height: 1.15;
+      }
+      .nc div span {
+        color: var(--mu);
+        font-size: 0.875rem;
+        display: block;
+        line-height: 1.35;
+      }
+
+      /* como se inscrever */
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .vid {
+        position: relative;
+        aspect-ratio: 16/9;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #0b2a6b var(--th, none) center/cover;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(11, 42, 107, 0.2);
+      }
+      .vid button {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--ouro);
+        color: #101828;
+        font-size: 2rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .vid:hover button {
+        transform: scale(1.1);
+      }
+      .vid iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .steps {
+        list-style: none;
+        display: grid;
+        gap: 1rem;
+      }
+      .steps li {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        background: #fff;
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 1rem 1.2rem;
+      }
+      .steps b {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--az2);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 0.95rem;
+      }
+      .steps strong {
+        display: block;
+        font-size: 1.05rem;
+      }
+      .steps span {
+        color: var(--mu);
+        font-size: 0.875rem;
+      }
+      .rcol .tx {
+        margin-bottom: 1.4rem;
+      }
+
+      /* vantagens */
+      .grid4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+      }
+      .cd {
+        background: #fff;
+        border-radius: 24px;
+        padding: 1.6rem;
+        box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+        border: 1px solid var(--bd);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .cd:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(16, 24, 40, 0.1);
+      }
+      .ic {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        font-size: 1.7rem;
+        margin-bottom: 1rem;
+      }
+      .cd .t3 {
+        margin-bottom: 0.5rem;
+      }
+      .cd .tx {
+        font-size: 0.875rem;
+      }
+
+      /* faixa promocional */
+      .dst {
+        color: #fff;
+        overflow: hidden;
+        clip-path: polygon(0 0, 100% 8%, 100% 100%, 0 100%);
+        padding: 6rem 0 4.5rem;
+        margin-top: -1rem;
+      }
+      .dst.azul {
+        background: linear-gradient(110deg, #0b2a6b, #1d4ed8 60%, #38bdf8);
+      }
+      .dst.escuro {
+        background: linear-gradient(110deg, #021b44, #0b2a6b);
+      }
+      .dst.dourado {
+        background: linear-gradient(110deg, #f5b800, #fcd34d);
+        color: #101828;
+      }
+      .dst.dourado .t2,
+      .dst.dourado .t2 b,
+      .dst.dourado .tx,
+      .dst.dourado .sub {
+        color: #101828;
+      }
+      .dst .dgrid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .dst .sub {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ouro);
+        margin-bottom: 0.6rem;
+      }
+      .dst .tx {
+        margin-bottom: 1.4rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .dst img {
+        width: 100%;
+        max-height: 340px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* cursos */
+      .cg {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      .cc {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--bd);
+        box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .cc:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgba(16, 24, 40, 0.12);
+      }
+      .ci {
+        height: 180px;
+        background: linear-gradient(135deg, var(--az), var(--az2)) center/cover;
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 3rem;
+      }
+      .cb {
+        padding: 1.1rem 1.2rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        flex: 1;
+      }
+      .cm {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        font-size: 0.8rem;
+      }
+      .tg {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        background: #eef2f7;
+        border-radius: 99px;
+        padding: 0.15rem 0.65rem;
+        color: #475467;
+      }
+      .tg i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+      }
+      .pr {
+        color: var(--mu);
+      }
+      .pr b {
+        color: var(--az2);
+        font-size: 0.95rem;
+      }
+      .cc .ft {
+        display: flex;
+        justify-content: space-between;
+        color: var(--mu);
+        font-size: 0.8rem;
+        border-bottom: 1px solid var(--bd);
+        padding-bottom: 0.6rem;
+      }
+      .cc .ft i {
+        color: var(--az2);
+      }
+      .fa {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        font-size: 0.8rem;
+        color: var(--mu);
+      }
+      .go {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--az2);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+        transition: transform 0.2s;
+      }
+      .go:hover {
+        transform: scale(1.12);
+      }
+
+      /* equipa */
+      .eq {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+      .eq .tx {
+        margin-bottom: 1.5rem;
+        max-width: 520px;
+      }
+      .eq img {
+        width: 100%;
+        max-height: 420px;
+        object-fit: cover;
+        border-radius: 28px;
+        box-shadow: 0 14px 36px rgba(11, 42, 107, 0.18);
+      }
+      .eq .ph {
+        aspect-ratio: 4/3;
+        border-radius: 28px;
+        background: linear-gradient(135deg, var(--az), var(--az2));
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 5rem;
+      }
+
+      /* parceiros */
+      .par {
+        background: linear-gradient(110deg, #0b2a6b, #1d4ed8);
+        clip-path: polygon(0 7%, 100% 0, 100% 93%, 0 100%);
+        padding: 7rem 0 6.5rem;
+      }
+      .pg {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .pl {
+        background: #fff;
+        border-radius: 16px;
+        min-height: 84px;
+        display: grid;
+        place-items: center;
+        padding: 0.8rem 1rem;
+        color: var(--az);
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-align: center;
+        transition: transform 0.2s;
+      }
+      a.pl:hover {
+        transform: translateY(-4px);
+      }
+      .pl img {
+        max-height: 54px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      /* quem somos */
+      .sb {
+        background: linear-gradient(110deg, #0b2a6b, #1d4ed8 70%, #0891b2);
+        color: #fff;
+        padding: 5rem 0;
+      }
+      .sb .tx {
+        max-width: 860px;
+        margin: 0 auto 2rem;
+      }
+      .vg {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.2rem;
+        margin: 2rem 0 2.2rem;
+        text-align: left;
+      }
+      .vc {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        padding: 1.4rem;
+        backdrop-filter: blur(4px);
+      }
+      .vc i {
+        font-size: 1.8rem;
+        color: var(--ouro);
+        display: block;
+        margin-bottom: 0.6rem;
+      }
+      .vc .t3 {
+        margin-bottom: 0.4rem;
+      }
+      .vc p {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      /* testemunhos */
+      .tm {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin-bottom: 2.5rem;
+      }
+      .tm .qi {
+        font-size: 4rem;
+        color: var(--az2);
+        line-height: 1;
+      }
+      .car {
+        position: relative;
+      }
+      .rail {
+        display: flex;
+        gap: 1.2rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0.4rem 0.2rem 1rem;
+        scrollbar-width: none;
+      }
+      .rail::-webkit-scrollbar {
+        display: none;
+      }
+      .dc {
+        flex: 0 0 min(360px, 86%);
+        scroll-snap-align: start;
+        background: #fff;
+        border-radius: 16px;
+        padding: 1.3rem;
+        border: 1px solid var(--bd);
+        box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+      }
+      .dh {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.7rem;
+      }
+      .dh img,
+      .dh span {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--az2);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        flex: none;
+      }
+      .dh b {
+        color: var(--az2);
+        font-size: 1.05rem;
+      }
+      .arr {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-60%);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: #fff;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        font-size: 1.3rem;
+        display: grid;
+        place-items: center;
+        color: var(--az);
+      }
+      .arr.l {
+        left: -12px;
+      }
+      .arr.r {
+        right: -12px;
+      }
+
+      /* rodapé */
+      .ftr {
+        background: #021b44;
+        color: #e5ecff;
+        padding: 3.5rem 0 1.5rem;
+      }
+      .fg {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+      }
+      .ftr h4 {
+        color: #4f9cff;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        letter-spacing: 0.06em;
+      }
+      .ftr p,
+      .ftr a {
+        display: block;
+        font-size: 0.875rem;
+        margin: 0.35rem 0;
+        opacity: 0.92;
+      }
+      .ftr a:hover {
+        opacity: 1;
+        color: var(--ouro);
+      }
+      .ftr i {
+        color: var(--ouro);
+        margin-right: 0.35rem;
+      }
+      .soc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.8rem;
+      }
+      .soc a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: grid;
+        place-items: center;
+        margin: 0;
+        font-size: 1.1rem;
+      }
+      .soc a i {
+        margin: 0;
+        color: #fff;
+      }
+      .soc a:hover {
+        background: var(--ouro);
+      }
+      .soc a:hover i {
+        color: #101828;
+      }
+      .cp {
+        text-align: center;
+        font-size: 0.8rem;
+        border-top: 1px solid #1d3a6b;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        opacity: 0.85;
+      }
+      .cp a {
+        display: inline;
+        color: var(--ouro);
+      }
+      .wf {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.9rem;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+        z-index: 40;
+        transition: transform 0.2s;
+      }
+      .wf:hover {
+        transform: scale(1.1);
+      }
+
+      /* animações de entrada */
+      .rv {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s,
+          transform 0.6s;
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      #ld {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        z-index: 99;
+        overflow: hidden;
+      }
+      #ld:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        background: linear-gradient(90deg, #1d4ed8, #f5b800);
+        animation: lb 1s ease-in-out infinite;
+      }
+      @keyframes lb {
+        0% {
+          left: -40%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+      .msg {
+        min-height: 70vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 2rem;
+      }
+      .msg i {
+        font-size: 3rem;
+        color: var(--az2);
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .msg p {
+        color: var(--mu);
+        margin: 0.4rem 0 1.2rem;
+      }
+
+      /* modo pré-visualização */
+      .prev .rv {
+        opacity: 1;
+        transform: none;
+      }
+      .prev:not(.frm) body::before {
+        content: "PRÉ-VISUALIZAÇÃO · rascunho não publicado";
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 99;
+        background: #f5b800;
+        color: #101828;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.3rem 0.8rem;
+        border-radius: 99px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .prev [data-sec]:not(.hd) {
+        position: relative;
+      }
+      .prev .lp-on {
+        outline: 4px dashed var(--ouro);
+        outline-offset: -4px;
+      }
+      .prev .lp-on::after {
+        content: "A editar esta secção";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--ouro);
+        color: #101828;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.25rem 0.7rem;
+        border-radius: 8px;
+        z-index: 6;
+      }
+      .prev .lp-f {
+        outline: 3px solid var(--ouro) !important;
+        outline-offset: 4px;
+        border-radius: 6px;
+        animation: lpf 0.9s ease-in-out infinite alternate;
+      }
+      @keyframes lpf {
+        from {
+          box-shadow: 0 0 0 0 rgba(245, 184, 0, 0.65);
+        }
+        to {
+          box-shadow: 0 0 0 10px rgba(245, 184, 0, 0);
+        }
+      }
+      .ghost {
+        padding: 1.4rem 0;
+        background: repeating-linear-gradient(
+          45deg,
+          #eef2f7,
+          #eef2f7 10px,
+          #f8fafc 10px,
+          #f8fafc 20px
+        );
+        border-block: 2px dashed #cbd5e1;
+        color: #475467;
+        text-align: center;
+        font-size: 0.875rem;
+      }
+      .ghost i {
+        margin-right: 0.3rem;
+      }
+
+      @media (max-width: 900px) {
+        .nv {
+          position: absolute;
+          top: 68px;
+          left: -1.5rem;
+          right: -1.5rem;
+          background: var(--az);
+          flex-direction: column;
+          gap: 0;
+          padding: 0.4rem 1.5rem 1rem;
+          display: none;
+          box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+        .nv.on {
+          display: flex;
+        }
+        .nv a {
+          padding: 0.85rem 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hb {
+          display: block;
+        }
+        .two,
+        .dst .dgrid,
+        .eq,
+        .tm {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+        }
+        .hero {
+          padding: 4.5rem 0 8rem;
+        }
+        .sec {
+          padding: 3.2rem 0;
+        }
+        .arr {
+          display: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .br span {
+          display: none;
+        }
+        .ac .b {
+          padding: 0.5rem 0.9rem;
+          font-size: 0.85rem;
+        }
+        .w {
+          padding: 0 1.1rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="ld"></div>
+    <div id="app"></div>
+    <noscript>
+      <div class="msg">
+        <div>
+          <i class="ri-error-warning-line"></i>
+          <p>Ative o JavaScript para ver o site.</p>
+          <a class="b az" href="auth.html">Entrar na plataforma</a>
+        </div>
+      </div>
+    </noscript>
+
+    <script>
+      "use strict";
+      const qs = new URLSearchParams(location.search),
+        PREV = qs.get("preview") === "1",
+        FRM = window.self !== window.top;
+      if (PREV) {
+        document.documentElement.classList.add("prev");
+        if (FRM) document.documentElement.classList.add("frm");
+      }
+
+      /* ---------- utilitários ---------- */
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const nl = (s) => esc(s).replace(/\n/g, "<br>");
+      const safe = (u) => {
+        u = String(u || "").trim();
+        return /^(?:https?:\/\/\S+|mailto:\S+|tel:\S+|#\S*|\/(?!\/)\S*)$/i.test(
+          u,
+        ) ||
+          /^[\w./%-]+\.(?:jpe?g|png|webp|svg|gif|html?)(?:[?#][\w=&%./-]*)?$/i.test(
+            u,
+          )
+          ? u
+          : "";
+      };
+      const cssU = (u) =>
+        safe(u).replace(/['"()\\\s<>]/g, (ch) => encodeURIComponent(ch));
+      const hr = (u) => esc(safe(u) || "#");
+      const tgt = (u) =>
+        /^https?:\/\//i.test(u || "") ? ' target="_blank" rel="noopener"' : "";
+      const icon = (v) => (/^[a-z0-9-]{2,40}$/.test(v || "") ? v : "star-line");
+      const yt = (v) => {
+        v = String(v || "").trim();
+        const m = v.match(
+          /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:\S*?&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/,
+        );
+        return m ? m[1] : /^[\w-]{11}$/.test(v) ? v : "";
+      };
+      const tt = (s) => {
+        const w = String(s || "")
+          .trim()
+          .split(/\s+/);
+        const l = w.pop() || "";
+        return (w.length ? esc(w.join(" ")) + " " : "") + `<b>${esc(l)}</b>`;
+      };
+      const cor = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : "#f5b800");
+      const lum = (h) => {
+        const n = parseInt(h.slice(1), 16);
+        return (
+          (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) /
+          255
+        );
+      };
+      const hsh = (s) => {
+        let h = 0;
+        for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0;
+        return "k" + h;
+      };
+      const F = (p) => ` data-f="${p}"`;
+      const ghost = (id, t) =>
+        PREV
+          ? `<section class="ghost" data-sec="${id}"><div class="w"><i class="ri-eye-off-line"></i><b>${esc(t)}</b> está desativada. Ative-a no editor para aparecer no site.</div></section>`
+          : "";
+      const CORES_IC = [
+        ["#dbeafe", "#0284c7"],
+        ["#fce7f3", "#db2777"],
+        ["#fef3c7", "#d97706"],
+        ["#dcfce7", "#16a34a"],
+      ];
+      const vid = (url, f) => {
+        const id = yt(url);
+        return id
+          ? `<div class="vid"${F(f)} style="--th:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')" data-id="${id}" onclick="vplay(this)"><button type="button" aria-label="Reproduzir vídeo"><i class="ri-play-fill"></i></button></div>`
+          : "";
+      };
+
+      /* ---------- secções ---------- */
+      const avisoH = (a) => {
+        const cr = cor(a.cor);
+        if (!a.ativo || !String(a.texto || "").trim())
+          return ghost("sec-aviso", "A faixa de aviso");
+        const id = hsh(a.texto);
+        if (!PREV && a.fechavel && sessionStorage.getItem("av-x") === id)
+          return "";
+        return `<div class="av" data-sec="sec-aviso"${F("aviso.cor")} style="background:${cr};color:${lum(cr) > 0.55 ? "#101828" : "#fff"}"><span${F("aviso.texto")}>${esc(a.texto)}</span>${a.link ? `<a${F("aviso.linkTexto")} href="${hr(a.link)}"${tgt(a.link)}>${esc(a.linkTexto || "Saiba mais")}</a>` : ""}${a.fechavel ? `<button type="button" aria-label="Fechar aviso" onclick="fechaAviso(this,'${id}')"><i class="ri-close-line"></i></button>` : ""}</div>`;
+      };
+      const headerH = (
+        m,
+        c,
+      ) => `<header class="hd" data-sec="sec-cabecalho"><div class="w"><a class="br" href="#inicio"><img${F("marca.logo")} src="${esc(safe(m.logo) || "logo.jpg")}" alt="Logótipo"><span${F("marca.nome")}>${esc(m.nome)}</span></a>
+            <nav class="nv" id="nv"><a href="#inicio">Início</a>${c.cursos.ativo ? '<a href="#cursos">Cursos</a>' : ""}<a href="validar.html">Validar certificado</a>${c.sobre.ativo ? '<a href="#sobre">Sobre nós</a>' : ""}<a href="#contacto">Suporte</a></nav>
+            <div class="ac"><a class="b out sm2" href="auth.html">Entrar</a><a class="b pri sm2" href="auth.html?modo=cadastro">Registar</a><button class="hb" type="button" aria-label="Menu" onclick="document.getElementById('nv').classList.toggle('on')"><i class="ri-menu-line"></i></button></div></div></header>`;
+      const heroH = (
+        h,
+      ) => `<section class="hero" id="inicio" data-sec="sec-hero"${F("hero.imagem")} style="${h.imagem ? `--hi:url('${cssU(h.imagem)}')` : "--hi:none"}"><div class="w"><h1${F("hero.titulo")}>${nl(h.titulo)}</h1><p${F("hero.subtitulo")}>${nl(h.subtitulo)}</p>
+            <div class="bts">${h.botaoTexto ? `<a class="b pri"${F("hero.botaoTexto")} href="${hr(h.botaoLink)}"${tgt(h.botaoLink)}>${esc(h.botaoTexto)} <i class="ri-arrow-right-line"></i></a>` : ""}${h.botao2Texto ? `<a class="b out"${F("hero.botao2Texto")} href="${hr(h.botao2Link)}"${tgt(h.botao2Link)}>${esc(h.botao2Texto)}</a>` : ""}</div></div></section>`;
+      const numerosH = (n) =>
+        !n.ativo || !n.itens.length
+          ? ghost("sec-numeros", "A faixa de números")
+          : `<section class="nums" data-sec="sec-numeros"><div class="w"><div class="ng">${n.itens.map((x, i) => `<div class="nc rv"><span class="ni"${F(`numeros.itens.${i}.icone`)}><i class="ri-${icon(x.icone)}"></i></span><div><b class="cnt"${F(`numeros.itens.${i}.valor`)} data-v="${esc(x.valor)}">${esc(x.valor)}</b><span${F(`numeros.itens.${i}.rotulo`)}>${esc(x.rotulo)}</span></div></div>`).join("")}</div></div></section>`;
+      const inscH = (s) => {
+        if (!s.ativo)
+          return ghost("sec-inscrever", "A secção “Como se inscrever”");
+        const media = yt(s.video)
+          ? vid(s.video, "inscrever.video")
+          : `<ol class="steps"${F("inscrever.passos")}>${s.passos.map((p, i) => `<li class="rv"><b>${i + 1}</b><div><strong${F(`inscrever.passos.${i}.titulo`)}>${esc(p.titulo)}</strong><span${F(`inscrever.passos.${i}.texto`)}>${esc(p.texto)}</span></div></li>`).join("")}</ol>`;
+        return `<section class="sec" data-sec="sec-inscrever"><div class="w two"><div><h2 class="t2"${F("inscrever.titulo")}>${tt(s.titulo)}</h2>${media}</div><div class="rcol"><h2 class="t2"${F("inscrever.titulo2")}>${tt(s.titulo2)}</h2><p class="tx"${F("inscrever.texto")}>${nl(s.texto)}</p>${s.botaoTexto ? `<a class="b az"${F("inscrever.botaoTexto")} href="${hr(s.botaoLink)}"${tgt(s.botaoLink)}><i class="ri-whatsapp-line"></i> ${esc(s.botaoTexto)}</a>` : ""}</div></div></section>`;
+      };
+      const vantH = (v) =>
+        !v.ativo || !v.itens.length
+          ? ghost("sec-vantagens", "As vantagens")
+          : `<section class="sec" style="padding-top:1rem" data-sec="sec-vantagens"><div class="w"><div class="grid4">${v.itens
+              .map((x, i) => {
+                const k = CORES_IC[i % 4];
+                return `<article class="cd rv"><span class="ic"${F(`vantagens.itens.${i}.icone`)} style="background:${k[0]};color:${k[1]}"><i class="ri-${icon(x.icone)}"></i></span><h3 class="t3"${F(`vantagens.itens.${i}.titulo`)}>${esc(x.titulo)}</h3><p class="tx"${F(`vantagens.itens.${i}.texto`)}>${nl(x.texto)}</p></article>`;
+              })
+              .join("")}</div></div></section>`;
+      const destH = (d) =>
+        !d.ativo
+          ? ghost("sec-destaque", "A faixa promocional")
+          : `<section class="dst ${esc(d.estilo)}" data-sec="sec-destaque"><div class="w"><div class="dgrid"><div><h2 class="t2"${F("destaque.titulo")}>${tt(d.titulo)}</h2>${d.subtitulo ? `<p class="sub"${F("destaque.subtitulo")}>${esc(d.subtitulo)}</p>` : ""}<p class="tx"${F("destaque.texto")}>${nl(d.texto)}</p>${d.botaoTexto ? `<a class="b ${d.estilo === "dourado" ? "az" : "pri"}"${F("destaque.botaoTexto")} href="${hr(d.botaoLink)}"${tgt(d.botaoLink)}>${esc(d.botaoTexto)} <i class="ri-arrow-right-line"></i></a>` : ""}</div>${d.imagem ? `<img${F("destaque.imagem")} src="${esc(safe(d.imagem))}" alt="" loading="lazy">` : ""}</div></div></section>`;
+      const cursoCard = (x) => {
+        const p = Number(x.preco);
+        return `<article class="cc rv"><div class="ci"${x.imagem ? ` style="background-image:url('${cssU(x.imagem)}')"` : ""}>${x.imagem ? "" : '<i class="ri-graduation-cap-line"></i>'}</div><div class="cb"><div class="cm"><span class="tg"><i></i>${esc(x.area || "Curso")}</span><span class="pr">${p > 0 ? `a partir de <b>MZN ${p.toLocaleString("pt-PT", { minimumFractionDigits: 2 })}</b>` : "<b>Gratuito</b>"}</span></div><h3 class="t3">${esc(x.nome)}</h3><p class="tx sm">${esc(String(x.descricao || "").slice(0, 110))}</p><div class="ft"><span><i class="ri-time-line"></i> ${esc(x.carga_horaria || "-")} Horas</span><span><i class="ri-wifi-line"></i> Online</span></div><div class="fa"><span>${x.prestacoes > 1 ? `Em ${x.prestacoes} prestações` : "Pagamento único"}</span><a class="go" href="auth.html?modo=cadastro" aria-label="Inscrever-se em ${esc(x.nome)}"><i class="ri-arrow-right-line"></i></a></div></div></article>`;
+      };
+      const cursosH = (c, l) =>
+        !c.ativo
+          ? ghost("sec-cursos", "Os cursos")
+          : `<section class="sec" id="cursos" data-sec="sec-cursos"><div class="w"><h2 class="t2"${F("cursos.titulo")}>${tt(c.titulo)}</h2>${l.length ? `<div class="cg"${F("cursos.modo")}>${l.map(cursoCard).join("")}</div>` : '<p class="tx">Em breve teremos novos cursos disponíveis.</p>'}${c.botaoTexto ? `<div class="ctr" style="margin-top:2rem"><a class="b out2"${F("cursos.botaoTexto")} href="${hr(c.botaoLink || "auth.html")}"${tgt(c.botaoLink)}>${esc(c.botaoTexto)}</a></div>` : ""}</div></section>`;
+      const equipaH = (e) =>
+        !e.ativo
+          ? ghost("sec-equipa", "A secção “Faça parte da equipa”")
+          : `<section class="sec" data-sec="sec-equipa"><div class="w eq"><div><h2 class="t2"${F("equipa.titulo")}>${tt(e.titulo)}</h2><p class="tx"${F("equipa.texto")}>${nl(e.texto)}</p>${e.botaoTexto ? `<a class="b az"${F("equipa.botaoTexto")} href="${hr(e.botaoLink)}"${tgt(e.botaoLink)}>${esc(e.botaoTexto)}</a>` : ""}</div>${e.imagem ? `<img${F("equipa.imagem")} src="${esc(safe(e.imagem))}" alt="" loading="lazy">` : `<div class="ph"${F("equipa.imagem")}><i class="ri-team-line"></i></div>`}</div></section>`;
+      const parcH = (p) =>
+        !p.ativo || !p.itens.length
+          ? ghost("sec-parceiros", "As instituições parceiras")
+          : `<section class="par dk" data-sec="sec-parceiros"><div class="w"><h2 class="t2 ctr"${F("parceiros.titulo")}>${tt(p.titulo)}</h2><div class="pg">${p.itens
+              .map((x, i) => {
+                const im = x.logo
+                  ? `<img${F(`parceiros.itens.${i}.logo`)} src="${esc(safe(x.logo))}" alt="${esc(x.nome)}" loading="lazy">`
+                  : `<span${F(`parceiros.itens.${i}.nome`)}>${esc(x.nome)}</span>`;
+                return safe(x.link)
+                  ? `<a class="pl rv" href="${hr(x.link)}"${tgt(x.link)} title="${esc(x.nome)}">${im}</a>`
+                  : `<div class="pl rv" title="${esc(x.nome)}">${im}</div>`;
+              })
+              .join("")}</div></div></section>`;
+      const sobreH = (s) =>
+        !s.ativo
+          ? ghost("sec-sobre", "A secção “Quem somos”")
+          : `<section class="sb dk ctr" id="sobre" data-sec="sec-sobre"><div class="w"><h2 class="t2"${F("sobre.titulo")}>${tt(s.titulo)}</h2><p class="tx"${F("sobre.texto")}>${nl(s.texto)}</p>${s.valores.length ? `<div class="vg">${s.valores.map((v, i) => `<div class="vc rv"><i class="ri-${icon(v.icone)}"${F(`sobre.valores.${i}.icone`)}></i><h3 class="t3"${F(`sobre.valores.${i}.titulo`)}>${esc(v.titulo)}</h3><p${F(`sobre.valores.${i}.texto`)}>${nl(v.texto)}</p></div>`).join("")}</div>` : ""}${s.botaoTexto ? `<a class="b wh"${F("sobre.botaoTexto")} href="${hr(s.botaoLink)}"${tgt(s.botaoLink)}>${esc(s.botaoTexto)}</a>` : ""}</div></section>`;
+      const depH = (d) => {
+        if (!d.ativo || (!d.itens.length && !yt(d.video)))
+          return ghost("sec-depoimentos", "Os testemunhos");
+        const v = yt(d.video),
+          cab = `<h2 class="t2"${F("depoimentos.titulo")}>${tt(d.titulo)}</h2>`;
+        return `<section class="sec" data-sec="sec-depoimentos"><div class="w">${v ? `<div class="tm"><div><i class="ri-chat-quote-line qi"></i>${cab}</div>${vid(d.video, "depoimentos.video")}</div>` : `<div class="ctr">${cab}</div>`}${d.itens.length ? `<div class="car"><button class="arr l" type="button" aria-label="Anterior" onclick="scr(-1)"><i class="ri-arrow-left-s-line"></i></button><div class="rail" id="rail">${d.itens.map((x, i) => `<article class="dc rv"><div class="dh">${x.foto ? `<img${F(`depoimentos.itens.${i}.foto`)} src="${esc(safe(x.foto))}" alt="" loading="lazy">` : `<span${F(`depoimentos.itens.${i}.foto`)}>${esc((x.nome || "?")[0].toUpperCase())}</span>`}<b${F(`depoimentos.itens.${i}.nome`)}>${esc(x.nome)}</b></div><p class="tx"${F(`depoimentos.itens.${i}.texto`)}>${nl(x.texto)}</p></article>`).join("")}</div><button class="arr r" type="button" aria-label="Seguinte" onclick="scr(1)"><i class="ri-arrow-right-s-line"></i></button></div>` : ""}</div></section>`;
+      };
+      const REDES = [
+        ["facebook", "facebook-fill", "Facebook"],
+        ["instagram", "instagram-line", "Instagram"],
+        ["youtube", "youtube-fill", "YouTube"],
+        ["tiktok", "tiktok-fill", "TikTok"],
+        ["linkedin", "linkedin-box-fill", "LinkedIn"],
+        ["x", "twitter-x-fill", "X"],
+      ];
+      const footH = (r, m, c) => {
+        const wa = String(r.whatsapp || "").replace(/\D/g, ""),
+          rs = REDES.filter((x) => safe(r[x[0]]));
+        return `<footer class="ftr" id="contacto" data-sec="sec-rodape"><div class="w"><div class="fg"><div><h4${F("marca.nome")}>${esc(m.nome)}</h4><p${F("rodape.descricao")}>${nl(r.descricao)}</p>${rs.length ? `<div class="soc">${rs.map((x) => `<a${F("rodape." + x[0])} href="${hr(r[x[0]])}" target="_blank" rel="noopener" aria-label="${x[2]}"><i class="ri-${x[1]}"></i></a>`).join("")}</div>` : ""}</div>
+            <div><h4>Links rápidos</h4><a href="#inicio">Início</a>${c.cursos.ativo ? '<a href="#cursos">Cursos</a>' : ""}<a href="auth.html">Área do aluno</a><a href="validar.html">Validar certificado</a></div>
+            ${r.nuit || r.nuel ? `<div><h4>Dados fiscais</h4>${r.nuit ? `<p${F("rodape.nuit")}><b>NUIT:</b> ${esc(r.nuit)}</p>` : ""}${r.nuel ? `<p${F("rodape.nuel")}><b>NUEL:</b> ${esc(r.nuel)}</p>` : ""}</div>` : ""}
+            <div><h4>Contacto</h4>${r.endereco ? `<p${F("rodape.endereco")}><i class="ri-map-pin-line"></i>${esc(r.endereco)}</p>` : ""}${r.telefone ? `<a${F("rodape.telefone")} href="tel:${esc(r.telefone.replace(/[^\d+]/g, ""))}"><i class="ri-phone-line"></i>${esc(r.telefone)}</a>` : ""}${r.email ? `<a${F("rodape.email")} href="mailto:${esc(r.email)}"><i class="ri-mail-line"></i>${esc(r.email)}</a>` : ""}</div></div>
+            <div class="cp">© ${new Date().getFullYear()} ${esc(m.nome)}. Todos os direitos reservados.<br><a href="https://abdulfaquir.lojium.shop" target="_blank" rel="noopener">Desenvolvida por Abdul faquir</a></div></div></footer>${wa ? `<a class="wf" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>` : ""}`;
+      };
+      const build = (c, cursos) =>
+        avisoH(c.aviso) +
+        headerH(c.marca, c) +
+        heroH(c.hero) +
+        numerosH(c.numeros) +
+        inscH(c.inscrever) +
+        vantH(c.vantagens) +
+        destH(c.destaque) +
+        cursosH(c.cursos, cursos || []) +
+        equipaH(c.equipa) +
+        parcH(c.parceiros) +
+        sobreH(c.sobre) +
+        depH(c.depoimentos) +
+        footH(c.rodape, c.marca, c);
+
+      /* ---------- comportamentos ---------- */
+      function fechaAviso(b, id) {
+        try {
+          sessionStorage.setItem("av-x", id);
+        } catch (e) {}
+        b.closest(".av").remove();
+      }
+      function vplay(el) {
+        el.outerHTML = `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      }
+      function scr(d) {
+        const r = document.getElementById("rail");
+        if (r) r.scrollBy({ left: d * 380, behavior: "smooth" });
+      }
+      function anim(el) {
+        const v = el.dataset.v || "",
+          m = v.match(/^(\D*?)(\d+)(\D*)$/);
+        if (!m) return;
+        const to = parseInt(m[2], 10),
+          t0 = performance.now();
+        const f = (t) => {
+          const k = Math.min(1, (t - t0) / 1100);
+          el.textContent =
+            m[1] + Math.round(to * (1 - Math.pow(1 - k, 3))) + m[3];
+          if (k < 1) requestAnimationFrame(f);
+        };
+        requestAnimationFrame(f);
+      }
+      let IO1, IO2;
+      function efeitos() {
+        if (IO1) IO1.disconnect();
+        if (IO2) IO2.disconnect();
+        const rv = document.querySelectorAll(".rv"),
+          cn = document.querySelectorAll(".cnt");
+        if (PREV || !("IntersectionObserver" in window)) {
+          rv.forEach((e) => e.classList.add("in"));
+          return;
+        }
+        IO1 = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                IO1.unobserve(e.target);
+              }
+            }),
+          { threshold: 0.12 },
+        );
+        rv.forEach((e) => IO1.observe(e));
+        IO2 = new IntersectionObserver(
+          (es) =>
+            es.forEach((e) => {
+              if (e.isIntersecting) {
+                IO2.unobserve(e.target);
+                anim(e.target);
+              }
+            }),
+          { threshold: 0.6 },
+        );
+        cn.forEach((e) => IO2.observe(e));
+      }
+      function pintar(c, cursos) {
+        const y = window.scrollY;
+        document.getElementById("app").innerHTML = build(c, cursos);
+        const t = c.seo.titulo || c.marca.nome;
+        document.title = t;
+        const md = document.querySelector("meta[name=description]");
+        if (md) md.content = c.seo.descricao || "";
+        const og = document.querySelector('meta[property="og:title"]');
+        if (og) og.content = t;
+        const ld = document.getElementById("ld");
+        if (ld) ld.remove();
+        window.scrollTo({ top: y, behavior: "instant" });
+        efeitos();
+      }
+      function erro(msg) {
+        const ld = document.getElementById("ld");
+        if (ld) ld.remove();
+        document.getElementById("app").innerHTML =
+          `<div class="msg"><div><i class="ri-wifi-off-line"></i><h2 class="t2">${esc(msg || "Não foi possível carregar o site")}</h2><p>Verifique a ligação à internet e tente novamente.</p><button class="b az" type="button" onclick="location.reload()">Tentar novamente</button> <a class="b out2" href="auth.html">Entrar na plataforma</a></div></div>`;
+      }
+
+      /* ---------- pré-visualização no editor do painel ---------- */
+      const SECMAP = {
+        aviso: "sec-aviso",
+        marca: "sec-cabecalho",
+        seo: "sec-cabecalho",
+        hero: "sec-hero",
+        numeros: "sec-numeros",
+        inscrever: "sec-inscrever",
+        vantagens: "sec-vantagens",
+        destaque: "sec-destaque",
+        cursos: "sec-cursos",
+        equipa: "sec-equipa",
+        parceiros: "sec-parceiros",
+        sobre: "sec-sobre",
+        depoimentos: "sec-depoimentos",
+        rodape: "sec-rodape",
+      };
+      const visivel = (el) => {
+        const r = el.getBoundingClientRect();
+        return (
+          (r.top >= 70 && r.bottom <= innerHeight - 10) ||
+          (r.top < innerHeight * 0.6 && r.bottom > 120)
+        );
+      };
+      function focoSec(id, forcar) {
+        document
+          .querySelectorAll(".lp-on")
+          .forEach((e) => e.classList.remove("lp-on"));
+        const el = document.querySelector(`[data-sec="${id}"]`);
+        if (!el) return;
+        el.classList.add("lp-on");
+        if (id === "sec-aviso" || id === "sec-cabecalho") {
+          if (scrollY > 60) window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (forcar || !visivel(el))
+          window.scrollTo({
+            top: Math.max(0, el.getBoundingClientRect().top + scrollY - 76),
+            behavior: "smooth",
+          });
+      }
+      function focoCampo(p) {
+        document
+          .querySelectorAll(".lp-f")
+          .forEach((e) => e.classList.remove("lp-f"));
+        let k = String(p || ""),
+          el = null;
+        for (const cand of [k, k.replace(/Link$/, "Texto")]) {
+          el = document.querySelector(`[data-f="${cand}"]`);
+          if (el) break;
+        }
+        while (!el && k.includes(".")) {
+          k = k.slice(0, k.lastIndexOf("."));
+          el = document.querySelector(`[data-f="${k}"]`);
+        }
+        if (!el) {
+          const s = document.querySelector(
+            `[data-sec="${SECMAP[String(p).split(".")[0]]}"]`,
+          );
+          if (s) focoSec(s.dataset.sec, false);
+          return;
+        }
+        el.classList.add("lp-f");
+        if (!visivel(el))
+          el.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      if (PREV)
+        addEventListener("message", (e) => {
+          if (e.origin !== location.origin || !e.data) return;
+          const d = e.data;
+          if (d.tipo === "site-preview" && d.cfg) {
+            pintar(d.cfg, d.cursos || []);
+            if (d.sec) focoSec(d.sec, d.forcar);
+          } else if (d.tipo === "site-focus") focoCampo(d.f);
+        });
+
+      /* ---------- arranque ---------- */
+      (async () => {
+        try {
+          const r = await fetch(PREV ? "/api/site/preview" : "/api/site", {
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+          if (!r.ok) {
+            if (PREV && (r.status === 401 || r.status === 403))
+              return erro(
+                "Inicie sessão como Direção Geral (ou responsável pelo site) para ver a pré-visualização.",
+              );
+            throw new Error("http " + r.status);
+          }
+          const d = await r.json();
+          pintar(d.cfg, d.cursos || []);
+          if (PREV && FRM)
+            parent.postMessage({ tipo: "site-ready" }, location.origin);
+        } catch (e) {
+          console.error(e);
+          erro();
+        }
+      })();
+    </script>
+  </body>
+</html>
