@@ -1223,6 +1223,7 @@ app.post(
 
 require("./routes2")(app, { guard, wrap, log, enviar, publico });
 require("./routes3")(app, { guard, wrap, log, enviar });
+require("./routes_backup")(app, { guard, wrap, log }); 
 app.use("/api", (req, res) =>
   res.status(404).json({ erro: "Rota não encontrada" }),
 );
