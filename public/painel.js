@@ -636,3 +636,179 @@ Object.assign(ACT, {
     if (/^https?:/.test(c.imagem || '')) el.querySelector('h3').insertAdjacentHTML('afterend', `<img class="cv-img" src="${esc(c.imagem)}" alt="">`);
   }
 });
+
+
+MENU.SUPERADMIN.push(['backup', 'Backup e restauro', 'database-2-line']);
+
+const BK_ORDEM = ['cm_usuarios', 'cm_cursos', 'cm_turmas', 'cm_inscricao', 'cm_carteiras', 'cm_produtos', 'cm_pedidos', 'cm_cupons', 'cm_campanhas', 'cm_leads', 'cm_tickets', 'cm_config', 'cm_auditoria'];
+const BK_NOMES = { cm_usuarios: 'Utilizadores', cm_cursos: 'Cursos', cm_turmas: 'Turmas', cm_inscricao: 'Inscrições', cm_carteiras: 'Carteiras', cm_produtos: 'Produtos', cm_pedidos: 'Pedidos', cm_cupons: 'Cupões', cm_campanhas: 'Campanhas', cm_leads: 'Leads', cm_tickets: 'Suporte', cm_config: 'Configuração do site', cm_auditoria: 'Auditoria' };
+let BK = null;
+
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `.bk-av{background:#fff7e6;border:1px solid #fcd9a0;border-radius:.4rem;padding:.8rem 1rem;margin-bottom:1rem;font-size:.88rem;line-height:1.5}.bk-av ul{margin:.4rem 0 0 1.1rem;padding:0}.bk-bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:.6rem 0}.bk-bar>div{height:100%;width:0;background:#1d4ed8;transition:width .2s}`;
+  document.head.append(st);
+})();
+
+V.backup = async () => {
+  const info = await api('/api/backup/info');
+  return `<h1>Backup e restauro</h1>
+  <div class="bk-av"><b>${ic('error-warning-line')} Leia antes de continuar</b><ul>
+    <li>O ficheiro de backup contém <b>todos os dados da plataforma</b>: contas, senhas (cifradas), documentos de alunos, pagamentos, etc.</li>
+    <li><b>Guarde-o num local seguro</b> (disco externo, nuvem privada). Nunca o partilhe nem o envie por canais públicos.</li>
+    <li>Quem tiver este ficheiro pode restaurar todos os dados noutra instalação com o mesmo código.</li>
+    <li>Faça backups regularmente (por exemplo, semanalmente).</li></ul></div>
+  <div class="pn"><h3>${ic('download-cloud-2-line')} Fazer backup</h3>
+    <p class="mu" style="margin:.4rem 0 .8rem">Gera um ficheiro <b>.json</b> com toda a base de dados e descarrega-o para o seu computador.</p>
+    ${B('bkexp', 0, ic('download-cloud-2-line') + ' Gerar backup (JSON)')}</div>
+  <div class="pn" style="margin-top:1rem"><h3>${ic('upload-cloud-2-line')} Restaurar dados</h3>
+    <p class="mu" style="margin:.4rem 0 .8rem">Escolha um ficheiro de backup para copiar os dados para esta base de dados. Registos que já existem (mesmo ID ou email/código repetido) <b>não são substituídos</b>: no fim recebe um relatório com os que não foram copiados.</p>
+    <p class="mu" style="margin-bottom:.8rem">Para uma migração completa, restaure numa instalação nova e vazia (antes de criar qualquer conta).</p>
+    ${B('bkres', 0, ic('upload-cloud-2-line') + ' Escolher ficheiro e restaurar')}</div>
+  <h3 style="margin-top:1.5rem">Dados atuais</h3>` +
+    tab(['Tabela', 'Registos'], info.tabelas.map(t => `<tr><td>${esc(BK_NOMES[t.nome] || t.nome)}</td><td>${t.total}</td></tr>`));
+};
+
+const bkEl = titulo => {
+  const el = modal(`<h3>${titulo}</h3><p class="mu" id="bkst">A preparar...</p><div class="bk-bar"><div id="bkbar"></div></div><p class="mu">Não feche esta janela nem o navegador até terminar.</p>`);
+  return { el, st: t => { const e = el.querySelector('#bkst'); if (e) e.textContent = t; }, bar: p => { const e = el.querySelector('#bkbar'); if (e) e.style.width = Math.min(100, Math.round(p * 100)) + '%'; } };
+};
+const bkSaida = e => { e.preventDefault(); e.returnValue = ''; };
+const bkLotes = (linhas, max = 1.2e6) => {
+  const L = []; let a = [], n = 0;
+  for (const r of linhas) { const s = JSON.stringify(r).length; if (a.length && (n + s > max || a.length >= 300)) { L.push(a); a = []; n = 0; } a.push(r); n += s; }
+  if (a.length) L.push(a); return L;
+};
+
+async function bkLer(f) {
+  let d; try { d = JSON.parse(await f.text()); } catch (e) { return msg('Ficheiro inválido: não é um JSON.'); }
+  if (!d || d.formato !== 'cm-backup' || !d.tabelas || typeof d.tabelas !== 'object') return msg('Este ficheiro não é um backup desta plataforma.');
+  const nomes = BK_ORDEM.filter(n => Array.isArray(d.tabelas[n]));
+  if (!nomes.length) return msg('O backup está vazio.');
+  BK = d;
+  const total = nomes.reduce((a, n) => a + d.tabelas[n].length, 0);
+  ver('Restaurar backup', `<p class="mu" style="margin-bottom:.6rem">Backup criado em <b>${esc(new Date(d.criado_em).toLocaleString('pt-PT'))}</b>${d.gerado_por ? ' por ' + esc(d.gerado_por) : ''}: <b>${total}</b> registos.</p>` +
+    tab(['Tabela', 'No backup'], nomes.map(n => `<tr><td>${esc(BK_NOMES[n] || n)}</td><td>${d.tabelas[n].length}</td></tr>`)) +
+    `<div class="bk-av" style="margin-top:1rem">Os dados serão <b>acrescentados</b> a esta base de dados. Registos que já existam não são alterados nem duplicados. Contas com o mesmo email também são ignoradas.</div>
+     ${B('bkgo', 0, ic('upload-cloud-2-line') + ' Restaurar agora')}`, 'wide');
+}
+
+Object.assign(ACT, {
+  bkexp: async () => {
+    const prog = bkEl('A gerar o backup'); addEventListener('beforeunload', bkSaida);
+    try {
+      const info = await api('/api/backup/info'), total = info.tabelas.reduce((a, t) => a + t.total, 0) || 1; let feitos = 0;
+      const out = { formato: 'cm-backup', versao: 1, criado_em: new Date().toISOString(), gerado_por: U.email, contagem: {}, tabelas: {} };
+      for (const t of info.tabelas) {
+        const linhas = []; let depois = 0;
+        for (;;) {
+          prog.st(`${BK_NOMES[t.nome] || t.nome}: ${linhas.length} de ${t.total}`);
+          const r = await api(`/api/backup/exportar?tabela=${encodeURIComponent(t.nome)}&depois=${depois}`, 'GET', undefined, { timeout: 90000 });
+          linhas.push(...r.linhas); feitos += r.linhas.length; prog.bar(feitos / total);
+          if (r.fim || !r.linhas.length) break; depois = r.ultimo;
+        }
+        out.tabelas[t.nome] = linhas; out.contagem[t.nome] = linhas.length;
+      }
+      prog.st('A preparar o ficheiro...');
+      const blob = new Blob([JSON.stringify(out)], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `backup-cm-cetroprohc-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      const n = Object.values(out.contagem).reduce((x, y) => x + y, 0);
+      await api('/api/backup/registar', 'POST', { acao: 'backup_exportar', detalhe: n + ' registos' }).catch(() => { });
+      prog.el.remove();
+      ver('Backup concluído', `<p><b>${n}</b> registos foram guardados no ficheiro descarregado.</p><div class="bk-av" style="margin-top:.8rem"><b>Guarde bem este ficheiro.</b> Contém dados sensíveis (contas, documentos, pagamentos). Guarde-o em local seguro e não o partilhe.</div>`);
+    } catch (e) { prog.el.remove(); throw e; } finally { removeEventListener('beforeunload', bkSaida); }
+  },
+  bkres: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.onchange = () => { if (i.files[0]) bkLer(i.files[0]); }; i.click(); },
+  bkgo: async () => {
+    const d = BK; if (!d) return; fechar();
+    const nomes = BK_ORDEM.filter(n => Array.isArray(d.tabelas[n])), total = nomes.reduce((a, n) => a + d.tabelas[n].length, 0) || 1;
+    const prog = bkEl('A restaurar dados'), res = []; let feitos = 0; addEventListener('beforeunload', bkSaida);
+    try {
+      for (const n of nomes) {
+        const linhas = d.tabelas[n], r = { nome: n, total: linhas.length, inseridas: 0, existentes: 0, erros: [] };
+        for (const lote of bkLotes(linhas)) {
+          prog.st(`${BK_NOMES[n] || n}: ${feitos} de ${total} registos`);
+          try { const x = await api('/api/backup/restaurar', 'POST', { tabela: n, linhas: lote }, { timeout: 120000 }); r.inseridas += x.inseridas; r.existentes += x.existentes; r.erros.push(...(x.erros || [])); }
+          catch (e) { r.erros.push(e.message); }
+          feitos += lote.length; prog.bar(feitos / total);
+        }
+        res.push(r);
+      }
+    } finally { removeEventListener('beforeunload', bkSaida); }
+    BK = null; prog.el.remove();
+    const ins = res.reduce((a, r) => a + r.inseridas, 0), ex = res.reduce((a, r) => a + r.existentes, 0), er = res.reduce((a, r) => a + r.erros.length, 0), us = res.find(r => r.nome == 'cm_usuarios');
+    await api('/api/backup/registar', 'POST', { acao: 'backup_restaurar', detalhe: `${ins} restaurados, ${ex} já existiam, ${er} erros` }).catch(() => { });
+    ver('Restauro concluído',
+      `<p><b>${ins}</b> registos foram copiados para esta base de dados.</p>` +
+      (ex ? `<div class="bk-av"><b>${ex}</b> registos não foram copiados porque já existem${us && us.existentes ? ` (incluindo <b>${us.existentes}</b> conta(s) com email já registado)` : ''}.</div>` : '') +
+      (er ? `<div class="bk-av" style="background:#fef2f2;border-color:#fecaca"><b>${er}</b> erro(s) durante o restauro. Veja o detalhe abaixo.</div>` : '') +
+      tab(['Tabela', 'No backup', 'Copiados', 'Já existiam', 'Erros'], res.map(r => `<tr><td>${esc(BK_NOMES[r.nome] || r.nome)}</td><td>${r.total}</td><td>${r.inseridas}</td><td>${r.existentes}</td><td>${r.erros.length}</td></tr>`)) +
+      res.filter(r => r.erros.length).map(r => `<p class="mu"><b>${esc(BK_NOMES[r.nome] || r.nome)}:</b> ${esc(r.erros.slice(0, 3).join(' · '))}</p>`).join(''), 'wide');
+    if (CUR === 'backup') refresh();
+  }
+});
+
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `.md.vid{width:min(94vw,960px);max-width:none;max-height:94vh;overflow-y:auto}
+.vp{width:100%;margin:0 auto 1rem}
+.vp-box{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vp-box.v{width:min(100%,360px);aspect-ratio:9/16;max-height:72vh;margin:0 auto}
+.vp-box iframe,.vp-box video{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000}
+.vp-nt{font-size:.78rem;color:#667085;text-align:center;margin:.4rem 0 0}`;
+  document.head.append(st);
+})();
+
+// <VE>
+const VID_EXT = /\.(mp4|webm|ogv|ogg|mov|m4v)$/i;
+const ytTempo = v => { v = String(v || ''); if (/^\d+$/.test(v)) return +v; const m = v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+function videoEmbed(raw) {
+  let s = String(raw || '').trim(); if (!s) return null;
+  const mi = s.match(/<iframe[^>]+src=["']([^"']+)["']/i); if (mi) s = mi[1];
+  if (s.startsWith('//')) s = 'https:' + s;
+  if (!/^https?:\/\//i.test(s)) { if (/^[\w-]{11}$/.test(s)) s = 'https://www.youtube.com/watch?v=' + s; else return null; }
+  let u; try { u = new URL(s); } catch (e) { return null; }
+  const h = u.hostname.replace(/^(www|m|web)\./i, '').toLowerCase(), p = u.pathname, q = u.searchParams, fr = (src, x = {}) => ({ tipo: 'iframe', src, ...x });
+  let m;
+  if (/(^|\.)youtube(-nocookie)?\.com$/.test(h) || h === 'youtu.be') {
+    let id = '';
+    if (h === 'youtu.be') id = p.slice(1).split('/')[0];
+    else if (p === '/watch') id = q.get('v') || '';
+    else if ((m = p.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/))) id = m[1];
+    if (/^[\w-]{11}$/.test(id)) { const t = ytTempo(q.get('t') || q.get('start')); return fr(`https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1${t > 0 ? '&start=' + t : ''}`, { vertical: /^\/shorts\//.test(p) }); }
+    const list = q.get('list'); if (list && /^[\w-]+$/.test(list)) return fr(`https://www.youtube-nocookie.com/embed/videoseries?list=${list}`);
+  }
+  if (h === 'drive.google.com' || h === 'docs.google.com') {
+    const id = (p.match(/\/file\/d\/([\w-]+)/) || [])[1] || q.get('id');
+    if (id && /^[\w-]+$/.test(id)) return fr(`https://drive.google.com/file/d/${id}/preview`);
+  }
+  if (h === 'vimeo.com' || h === 'player.vimeo.com') { if ((m = p.match(/(\d{6,})(?:\/([a-f0-9]{8,}))?/))) return fr(`https://player.vimeo.com/video/${m[1]}${m[2] ? '?h=' + m[2] : q.get('h') ? '?h=' + q.get('h') : ''}`); }
+  if (/(^|\.)facebook\.com$/.test(h) || h === 'fb.watch') return fr(`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u.href)}&show_text=false`);
+  if (/(^|\.)tiktok\.com$/.test(h) && (m = p.match(/\/video\/(\d+)/))) return fr(`https://www.tiktok.com/embed/v2/${m[1]}`, { vertical: true });
+  if (h === 'instagram.com' && (m = p.match(/\/(p|reel|tv)\/([\w-]+)/))) return fr(`https://www.instagram.com/${m[1]}/${m[2]}/embed`, { vertical: true });
+  if (h === 'dailymotion.com' && (m = p.match(/\/video\/([a-z0-9]+)/i))) return fr(`https://www.dailymotion.com/embed/video/${m[1]}`);
+  if (h === 'dai.ly' && /^\/[a-z0-9]+$/i.test(p)) return fr(`https://www.dailymotion.com/embed/video/${p.slice(1)}`);
+  if (h === 'loom.com' && (m = p.match(/\/(?:share|embed)\/([a-f0-9]+)/i))) return fr(`https://www.loom.com/embed/${m[1]}`);
+  if (h === 'streamable.com' && (m = p.match(/^\/(?:e\/)?([a-z0-9]+)$/i))) return fr(`https://streamable.com/e/${m[1]}`);
+  if (/(^|\.)dropbox\.com$/.test(h) && VID_EXT.test(p)) { const d = new URL(u.href); d.searchParams.delete('dl'); d.searchParams.set('raw', '1'); return { tipo: 'video', src: d.href }; }
+  if (VID_EXT.test(p)) return { tipo: 'video', src: u.href };
+  return fr(u.href, { generico: true }); // qualquer outro link: tenta em iframe
+}
+// </VE>
+function videoHtml(v) {
+  if (!v) return '';
+  const a = esc(v.src);
+  const inner = v.tipo === 'video'
+    ? `<video src="${a}" controls playsinline preload="metadata"></video>`
+    : `<iframe src="${a}" title="Vídeo" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"${v.generico ? ' sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"' : ''}></iframe>`;
+  return `<div class="vp"><div class="vp-box${v.vertical ? ' v' : ''}">${inner}</div>${v.generico ? '<p class="vp-nt">Se o vídeo não carregar, abra o link numa nova aba.</p>' : ''}</div>`;
+}
+
+function abrirItem(x, k) {
+  const v = videoEmbed(x.link), seguro = /^https?:\/\//i.test(String(x.link || '').trim());
+  const el = modal(`<h3>${esc(x.titulo)}</h3>${videoHtml(v)}<p style="white-space:pre-wrap">${esc(x.descricao)}</p>${seguro ? `<p><a href="${esc(x.link)}" target="_blank" rel="noopener">${v ? ic('external-link-line') + ' Abrir em nova aba' : esc(x.link)}</a></p>` : (x.link ? `<p>${esc(x.link)}</p>` : '')}<button class="btn l" id="cp">${ic('file-copy-line')} Copiar</button>` + (R == 'ALU' && ['exercicios', 'exames', 'trabalhos', 'avaliacoes'].includes(k) ? `<br><br>${B('entregar', x.id, 'Submeter resposta', '', `data-k="${k}"`)}` : ''), v ? 'vid' : '');
+  el.querySelector('#cp').onclick = () => { navigator.clipboard.writeText(`${x.titulo}\n${x.descricao}\n${x.link || ''}`).then(() => msg('Copiado')).catch(() => msg('Não foi possível copiar')); };
+}
+
+ACT.addc = d => form('Adicionar', [{ id: 'titulo', l: 'Título' }, { id: 'descricao', l: 'Descrição', t: 'textarea' }, { id: 'link', l: 'Link do vídeo ou material (YouTube, Google Drive, Vimeo, MP4, etc.)' }, { id: 'visivel', l: 'Visível para os alunos', t: 'select', o: [['true', 'Sim'], ['false', 'Não']] }], async v => { await api(`/api/turmas/${SALA.t.id}/conteudo`, 'POST', { ...v, lista: d.id, visivel: v.visivel == 'true' }); await sala(SALA.t.id); });
